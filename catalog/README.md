@@ -80,7 +80,7 @@ Each collection README gives its dataset DOI (Harvard Dataverse, Gilbert, M., Ci
 
 ## How this mirror stays current
 
-A weekly GitHub Actions job ([sync.yml](https://github.com/portolan-mirrors/glw4/blob/main/.github/workflows/sync.yml)) lists FAO's bucket (one call) and reads the GISMGR raster records, and compares size, MD5 and generation with the state this catalog was built from ([sync/upstream.json](https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json)). With no change it stops. A changed file is downloaded, checked against its MD5 and described; only the collections it belongs to get a new overview and thumbnail; the tree is rebuilt, gated, and published. Every catalog object's `updated` is the last such rebuild.
+A weekly GitHub Actions job ([sync.yml](https://github.com/portolan-mirrors/glw4/blob/main/.github/workflows/sync.yml)) lists FAO's bucket (one call) and reads the GISMGR raster records, and compares size, MD5 and generation with the state this catalog was built from ([sync/upstream.json](https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json)). With no change it stops. A changed file is downloaded, checked against its MD5 and described; only the collections it belongs to get a new overview and thumbnail; the tree is rebuilt, gated, and published. The catalog's and each collection's `updated` is the last such rebuild; items carry FAO's upload time as `glw4:source_updated`.
 
 ## Gaps
 

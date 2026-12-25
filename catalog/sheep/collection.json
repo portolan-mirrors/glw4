@@ -318,7 +318,7 @@
         "default"
       ],
       "title": "GLW4 sheep, 2015: density (head/km²)",
-      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA colour map. The legend is in the overview asset's `glw4:legend` and the README.",
+      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA colour map. The legend is in the overview asset's `glw4:legend`.",
       "file:size": 1863,
       "file:checksum": "d50110ca19e5af5373e993351baf278d966119"
     },

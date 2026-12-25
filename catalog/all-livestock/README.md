@@ -38,7 +38,7 @@ The default style paints the overview COG over a grey basemap, in FAO's `D-DA-AL
 ## Limitations
 
 - The livestock-unit weights are undocumented; see above.
-- The upload date in FAO's bucket is later than the species layers' (`glw4:source_updated`: 2025-03-19).
+- FAO uploaded this layer on 2025-03-19 (`glw4:source_updated`); the species density layers on 2024-01-29 and the number layers on 2026-06-17. Whether it was recomputed from the current species layers is not stated.
 - See the [catalog README](../README.md) for the licence question and the areal-weighted layers this mirror does not have.
 
 ## Licence and provenance

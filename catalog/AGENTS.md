@@ -58,4 +58,4 @@ No file carries a country code. Rasterize boundaries onto the grid, as the [READ
 
 ## Provenance and sync
 
-State: [https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json](https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json) holds FAO's listing (size, MD5, generation), the GISMGR records, each file's header and statistics, and the overview records. `file:checksum` is FAO's MD5 as a multihash. `updated` is the last rebuild, `glw4:source_updated` FAO's upload time. Licence: CC BY 4.0 (see the README for the Dataverse CC0 note).
+State: [https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json](https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json) holds FAO's listing (size, MD5, generation), the GISMGR records, each file's header and statistics, and the overview records. `file:checksum` is FAO's MD5 as a multihash. `updated` (catalog and collections only) is the last rebuild; `glw4:source_updated` (collections and items) is FAO's upload time. Licence: CC BY 4.0 (see the README for the Dataverse CC0 note).

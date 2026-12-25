@@ -127,8 +127,16 @@ def main() -> int:
         "country_cattle_top10": prev.get("country_cattle_top10"),
         "countries": dict(prev.get("countries", {})),
     }
+    species = bc.load_species()
+    # Only the files tools/species.json describes are mirrored: a raster FAO
+    # adds is reported (undocumented_codes) and stays out of the state, so it
+    # neither blocks the gate nor counts as a change every week.
+    mirrored = {snap["mapsets"].get(m, {}).get("rasters", {}).get(sp["code"], {}).get("key")
+                for sp in species for m in bc.measures(sp)}
     added, replaced = [], []
     for key, rec in snap["files"].items():
+        if key not in mirrored:
+            continue
         old = old_files.get(key)
         same = old is not None and all(old.get(k) == rec[k] for k in IDENTITY) \
             and old.get("described_md5") == rec["md5"]
@@ -138,10 +146,9 @@ def main() -> int:
         (replaced if old else added).append(key)
         state["files"][key] = dict(rec, **upstream.describe(cached(key, rec)),
                                    described_md5=rec["md5"])
-    removed = sorted(set(old_files) - set(snap["files"]))
+    removed = sorted(set(old_files) - set(state["files"]))
     records_changed = prev.get("mapsets") != snap["mapsets"]
 
-    species = bc.load_species()
     recomputed: list[str] = []
     documented = {s["code"] for s in species}
     undocumented = sorted({c for m in snap["mapsets"].values() for c in m["rasters"]}

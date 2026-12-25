@@ -323,7 +323,7 @@
         "default"
       ],
       "title": "GLW4 ducks, 2015: density (birds/km²)",
-      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA-BIRDS colour map. The legend is in the overview asset's `glw4:legend` and the README.",
+      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA-BIRDS colour map. The legend is in the overview asset's `glw4:legend`.",
       "file:size": 1987,
       "file:checksum": "d5011023cd1c6230c652bf9d3d75d0fc23dd61"
     },

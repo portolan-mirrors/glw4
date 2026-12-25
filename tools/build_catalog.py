@@ -117,6 +117,12 @@ RELATED_WHY = {
 }
 
 
+def related(cid: str, colls: list[dict]) -> list[str]:
+    """The related collections that exist; a collection RELATED lacks has none."""
+    ids = {c["id"] for c in colls}
+    return [o for o in RELATED.get(cid, []) if o in ids]
+
+
 # ---------------------------------------------------------------- basics
 
 def multihash(md5_hex: str) -> str:
@@ -513,7 +519,8 @@ def collection_for(s: dict, state: dict, colls: list[dict]) -> dict:
         "title": style_for(s)["name"],
         "description": "MapLibre style: the overview COG over a grey basemap, in FAO's "
                        f"{s['style']} colour map. The legend is in the overview asset's "
-                       "`glw4:legend` and the README.",
+                       "`glw4:legend`" + (" and the README." if s["kind"] == "aggregate"
+                                          else "."),
     }
     th = state["thumbnails"][cid]
     assets["thumbnail"] = {
@@ -547,7 +554,7 @@ def collection_for(s: dict, state: dict, colls: list[dict]) -> dict:
                                "(Harvard Dataverse)"})
     links += [{"rel": "related", "href": f"../{o}/collection.json", "type": "application/json",
                "title": collection_title(next(c for c in colls if c["id"] == o))}
-              for o in RELATED[cid]]
+              for o in related(cid, colls)]
     if s["kind"] == "species":
         links += [{"rel": "item", "href": f"./{s['id']}-2015-{m}/{s['id']}-2015-{m}.json",
                    "type": "application/geo+json", "title": t}
@@ -666,6 +673,18 @@ def region_recipe(s: dict) -> list[str]:
     ]
 
 
+def upload_dates(state: dict, f: dict) -> str:
+    """Where the aggregate's upload date sits among the species layers', per mapset."""
+    def span(mapset: str) -> str:
+        days = sorted({file_of(state, mapset, sp["code"])[1]["updated"][:10]
+                       for sp in load_species() if sp["kind"] == "species"})
+        return days[0] if len(days) == 1 else f"{days[0]} to {days[-1]}"
+    return (f"FAO uploaded this layer on {f['updated'][:10]} (`glw4:source_updated`); the "
+            f"species density layers on {span(DENSITY)} and the number layers on "
+            f"{span(NUMBER)}. Whether it was recomputed from the current species layers is "
+            "not stated.")
+
+
 def legend_line(s: dict) -> str:
     lg = legend(s)
     return (f"Its {len(lg)} classes run from {lg[0]['label']} (`{lg[0]['color']}`) to "
@@ -750,8 +769,7 @@ def collection_readme(s: dict, state: dict, colls: list[dict]) -> str:
             "## Limitations",
             "",
             "- The livestock-unit weights are undocumented; see above.",
-            "- The upload date in FAO's bucket is later than the species layers' "
-            f"(`glw4:source_updated`: {f['updated'][:10]}).",
+            f"- {upload_dates(state, f)}",
             "- See the [catalog README](../README.md) for the licence question and the "
             "areal-weighted layers this mirror does not have.",
         ]
@@ -857,7 +875,7 @@ def collection_agents(s: dict, state: dict, colls: list[dict]) -> str:
         lines.append(f"- FAO's colour map for {s['plural']} counts birds, with classes up to "
                      "10,000 birds/km²; the mammals' map stops at 250 head/km².")
     lines.append(f"- {country_line(s, state)}")
-    for o in RELATED[cid]:
+    for o in related(cid, colls):
         oc = next(c for c in colls if c["id"] == o)
         lines.append(f"- Related: [{collection_title(oc)}](../{o}/AGENTS.md), "
                      f"{RELATED_WHY[(cid, o)]}.")
@@ -968,7 +986,8 @@ def root_readme(colls: list[dict], state: dict) -> str:
         f"([sync/upstream.json]({PUBLIC}/sync/upstream.json)). With no change it stops. A "
         "changed file is downloaded, checked against its MD5 and described; only the "
         "collections it belongs to get a new overview and thumbnail; the tree is rebuilt, "
-        "gated, and published. Every catalog object's `updated` is the last such rebuild.",
+        "gated, and published. The catalog's and each collection's `updated` is the last such "
+        "rebuild; items carry FAO's upload time as `glw4:source_updated`.",
         "",
         "## Gaps",
         "",
@@ -1058,8 +1077,9 @@ def root_agents(colls: list[dict], state: dict) -> str:
         "",
         f"State: [{PUBLIC}/sync/upstream.json]({PUBLIC}/sync/upstream.json) holds FAO's listing "
         "(size, MD5, generation), the GISMGR records, each file's header and statistics, and "
-        "the overview records. `file:checksum` is FAO's MD5 as a multihash. `updated` is the "
-        "last rebuild, `glw4:source_updated` FAO's upload time. Licence: CC BY 4.0 (see the "
+        "the overview records. `file:checksum` is FAO's MD5 as a multihash. `updated` (catalog "
+        "and collections only) is the last rebuild; `glw4:source_updated` (collections and "
+        "items) is FAO's upload time. Licence: CC BY 4.0 (see the "
         "README for the Dataverse CC0 note).",
     ]
     return "\n".join(lines)

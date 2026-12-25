@@ -318,7 +318,7 @@
         "default"
       ],
       "title": "GLW4 pigs, 2015: density (head/km²)",
-      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA colour map. The legend is in the overview asset's `glw4:legend` and the README.",
+      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA colour map. The legend is in the overview asset's `glw4:legend`.",
       "file:size": 1860,
       "file:checksum": "d50110fa9a4e3fd9125a2ce0d59596ed5ba431"
     },
