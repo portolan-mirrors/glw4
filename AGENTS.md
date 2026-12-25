@@ -1,74 +1,82 @@
-<!-- ops-sync:begin — synced from portolan-sdi/portolan-ops. Edit there, not here. -->
-# Portolan agent norms
+# GLW4: git-backed Portolan mirror
 
-All agents MUST read this document before starting work, with no exceptions, ever. (Claude Code does not read `AGENTS.md` but imports this file via a one-line `CLAUDE.md`.) Most of this content is synced downstream from `portolan-ops`. Put repo-specific instructions in `AGENTS.md`, never in `CLAUDE.md`, which the sync overwrites.
+The tools and the tracked metadata of a Portolan catalog of FAO's Gridded
+Livestock of the World v4 (GLW4, reference year 2015), published to Source
+Cooperative at `s3://portolan-mirrors/glw4` and served at
+<https://data.source.coop/portolan-mirrors/glw4/catalog.json>.
+Tracking issue: [portolan-data#156](https://github.com/portolan-sdi/portolan-data/issues/156).
+Contact: nissim@radiant.earth.
 
-## Ground rules
+FAO's GeoTIFFs (17 files, about 170 MB, in the public Cloud Storage bucket
+`fao-gismgr-glw4-data`) are never copied: they are COGs upstream and are
+linked in place. The overviews, the thumbnails, the item indexes, the
+metadata and the sync state are the only bytes this repository publishes.
 
-Before you start work, read [norms/repos.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md). Also read each norm the task touches: [norms/ci.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/ci.md) for a workflow or CI change, [norms/prose.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/prose.md) for prose you publish, and [norms/docs.md](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/docs.md) for docs. The [policies](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/) cover contribution, conduct, AI use, and security. Read the policy a task touches. Report a vulnerability as [SECURITY.md](https://github.com/portolan-sdi/portolan-ops/blob/main/policies/SECURITY.md) says.
+Use conventional commits. Every claim in a `catalog/**/AGENTS.md` or README
+is quoted from a source or measured from the data.
 
-The [portolan-spec](https://github.com/portolan-sdi/portolan-spec) repo is the absolute ground truth for the Portolan spec. All other tools are downstream of it.
+### Edit the generator, not its output
 
-Before documenting any command, flag, or API, verify that it exists.
+`tools/build_catalog.py` writes every STAC object, every `README.md` and
+`AGENTS.md` under `catalog/`, and the styles; `tools/make_overview.py` and
+`tools/make_thumbnail.py` build the overviews and thumbnails;
+`tools/make_icon.py` draws `catalog/_assets/icon.png`. Nothing under
+`catalog/` is hand-written. The collections, FAO's species descriptions, FAO's
+colour maps and the thumbnail frames live in `tools/species.json`. Item JSON,
+`items.parquet` and `overview.tif` are git-ignored: built and published, never
+committed. Thumbnails are tracked.
 
-Use conventional commits always.
+### State
 
-All tickets and PRs MUST follow the [templates](https://github.com/portolan-sdi/portolan-ops/blob/main/templates/).
+`work/state/upstream.json` holds FAO's listing (size, MD5, generation,
+update time), the GISMGR raster records, each file's header and statistics,
+the number-versus-density comparison per species, the overview and thumbnail
+records, and the output of the README's country recipe. It is published at
+`sync/upstream.json` in the bucket. `tools/build_catalog.py --from-published`
+rebuilds the whole tree from it, with no download. Never hand-edit it.
 
-GitHub applies issue forms only in the web UI. With `gh issue create`, write each form field as a `### <field label>` heading, in the form's order. Include each field the selected form requires. When the form has a Priority field, give one of `P0` to `P3` from the [priority rubric](https://github.com/portolan-sdi/portolan-ops/blob/main/norms/repos.md#priority). Pass the form's type label with `--label`, and pass the body with `--body-file`.
+The build refuses a state whose overview or thumbnail no longer matches its
+source file, colour map or frame. After changing `palettes` or a `frame` in
+`tools/species.json`, run `tools/sync.py` (CI: the sync workflow with force),
+which rebuilds only the affected collections.
 
-## Org-wide facts
+If FAO removes a mirrored raster, `tools/sync.py` stops with an error and the
+sync opens an issue: decide whether the collection goes, then edit
+`tools/species.json`. A raster code FAO adds is reported as
+`undocumented_codes` and left out until `tools/species.json` describes it.
 
-The canonical homepage is <https://www.portolan-sdi.org/>.
+### Publishing
 
-Community discussion happens in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) in Cloud-Native Geo Slack. Planning happens in [org-level GitHub projects](https://github.com/orgs/portolan-sdi/projects/1).
+CI publishes: `.github/workflows/sync.yml` (weekly, after a change upstream)
+and `.github/workflows/publish.yml` (on every push to main, while that commit
+is still the tip), both with the org's OIDC role. To publish by hand from the
+VM:
 
-Files between `ops-sync` markers are synced from [portolan-ops](https://github.com/portolan-sdi/portolan-ops). They are overwritten on every sync run. To change one, edit it in portolan-ops.
+```bash
+eval "$(~/.cargo/bin/source-coop creds --format env)"
+env -u AWS_PROFILE .venv/bin/python tools/publish.py --via-proxy --confirm \
+  && env -u AWS_PROFILE .venv/bin/python tools/publish_state.py --via-proxy --confirm
+```
 
-One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
-<!-- ops-sync:end -->
+`tools/publish.py` runs `tools/preflight.py` first, uploads only changed files
+and never deletes. Publish the state only after the catalog. This repository
+does not use `portolan push`.
 
-## This Repository
+### Validation
 
-A template for a git-backed Portolan catalog. Repositories created from it
-inherit everything here, so a mistake in this file propagates.
+`python3 tests/run_all.py` after a build. `tests/test_doc_queries.py` runs the
+documented queries (published URLs, or `DOCS_BASE=catalog` before a publish).
+`rashid check catalog/` with data probes reports PTL-DAT-009 and PTL-DAT-010 on
+FAO's files (no embedded band statistics); the item assets carry the
+statistics instead, and PORTO-CORE-073 exempts upstream hosts.
 
-### The publish boundary
+### Upstream facts that are easy to get wrong
 
-`catalog/` is the published catalog. Everything in it is published, and
-nothing outside it ever is. Do not move a file into `catalog/` to make it
-publish, and do not add a path outside `publish_dir` to `tools/publish.py`.
-The boundary is the only thing standing between a scratch file and a public
-bucket, and it holds because it is structural rather than a list of
-exclusions.
-
-### Data never enters git
-
-Never commit a GeoParquet, COG, PMTiles, Zarr, or COPC file. If a gate needs
-bytes to check, generate them in CI. Git keeps every version of a binary
-forever and deleting it later reclaims nothing.
-
-### The conformance allow-list
-
-`ACCEPTED` in `tests/test_conformance.py` ships empty. Never add an entry
-without a matching row in `docs/conformance.md` giving the rule, where it
-fires, why it is accepted, and the issue tracking its removal.
-
-### Published agent guides
-
-Every claim in a `catalog/**/AGENTS.md` is either quoted from a source or
-measured from the data. An invented join key or column name produces a
-confident wrong answer that nothing downstream catches.
-
-### The links back to this repository
-
-`catalog/catalog.json` ships a `vcs` link and an `issues` link. Both hrefs are
-setup placeholders, so `tests/test_setup.py` catches a half-edited repository.
-The Portolan spec recommends these two links for a git-backed catalog. See
-[git-backed catalogs](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md),
-which merged in August 2026.
-
-Keep both hrefs absolute. The repository sits outside the published catalog,
-so a relative href resolves against the public base URL. Each placeholder
-holds a `://`, because `tests/test_links.py` treats an href without one as a
-path and looks for it on disk.
+- Two nodata values: about -3.4e38 (number layers) and -9999
+  (density layers).
+- For cattle, buffaloes, sheep and goats the density layer leaves out pixels
+  the number layer fills; sum the number layer.
+- FAO's description of the `D-DA` mapset says "number of animal per pixel";
+  its unit, head/km², is the right one.
+- Harvard Dataverse (CC0 1.0 per DataCite) and FAO's record (CC BY 4.0)
+  disagree on the licence; this mirror follows FAO.

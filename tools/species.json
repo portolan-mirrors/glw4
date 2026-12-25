@@ -1,0 +1,325 @@
+{
+  "species": [
+    {
+      "id": "cattle",
+      "code": "CTL",
+      "title": "Cattle",
+      "plural": "cattle",
+      "unit_word": "head",
+      "style": "D-DA",
+      "dataverse_doi": "10.7910/DVN/LHBICE",
+      "frame": [
+        -52,
+        -14,
+        40,
+        "central and eastern Brazil"
+      ],
+      "fao_caption": "Cattle",
+      "fao_description": "Cattle (Bos indicus and B. taurus) are the most common and widespread species of large ruminant livestock and are raised primarily to produce milk, meat and hides and to provide draft power. In grass-based systems they play an important role in nutrient recycling and convert human-inedible plant matter into protein. Cattle are raised in diverse production systems ranging from capital-intensive, specialised beef and dairy grass-based and feed-lot systems; through multi-purpose cattle in labour-intensive, mixed crop-livestock systems; to extensive pastoral and agro-pastoral systems."
+    },
+    {
+      "id": "buffaloes",
+      "code": "BFL",
+      "title": "Buffaloes",
+      "plural": "buffaloes",
+      "unit_word": "head",
+      "style": "D-DA",
+      "dataverse_doi": "10.7910/DVN/I1WCAB",
+      "frame": [
+        84,
+        22,
+        36,
+        "South Asia"
+      ],
+      "fao_caption": "Buffalo",
+      "fao_description": "The water buffalo (Bubalus bubalis) is a large bovine species originating in Asia; not to be confused with the wild African buffalo (Syncerus caffer). Whilst its distribution is still concentrated largely in Asia small populations also exist in most other parts of the world. The vast majority of buffaloes are raised in labor-intensive, small family farms, where they provide milk and serve important functions as draft animals, particularly in rice production. Buffalo milk has important nutritional value; it has twice the calorific content of cow’s milk, is extremely rich in calcium and is a good source of minerals like magnesium, potassium and phosphorus."
+    },
+    {
+      "id": "sheep",
+      "code": "SHP",
+      "title": "Sheep",
+      "plural": "sheep",
+      "unit_word": "head",
+      "style": "D-DA",
+      "dataverse_doi": "10.7910/DVN/VZOYHM",
+      "frame": [
+        35,
+        38,
+        50,
+        "the Mediterranean and the Middle East"
+      ],
+      "fao_caption": "Sheep",
+      "fao_description": "The domestic sheep (Ovis aries) is a very widespread small ruminant species raised primarily for its wool, meat, milk and hides. The species has been developed into a multitude of breeds, adapted to serve different purposes in diverse environments. These range from the cold, wet highland areas of northern Europe to the arid areas of Africa, Asia and Australasia. Sheep are primarily grazing animals, cropping pasture close to the ground. They are raised in a wide range of production systems around the world, reflecting the prevailing environmental conditions and socio-economic context."
+    },
+    {
+      "id": "goats",
+      "code": "GTS",
+      "title": "Goats",
+      "plural": "goats",
+      "unit_word": "head",
+      "style": "D-DA",
+      "dataverse_doi": "10.7910/DVN/YYG6ET",
+      "frame": [
+        22,
+        8,
+        50,
+        "the Sahel and East Africa"
+      ],
+      "fao_caption": "Goats",
+      "fao_description": "The domestic goat (Capra aegagrus hircus) is a widely distributed small ruminant species that is kept mainly for meat, milk, hides and hair. Unlike cattle and sheep goats are primarily browsing animals and have an extremely varied plant diet that has allowed them to adapt to many diverse environments. They are raised in a wide range of production systems around the world. The majority are raised in smallholder, mixed farming systems but goats are an important component of pastoralist herds and high-value animals are raised for specialized dairy production in temperate regions."
+    },
+    {
+      "id": "pigs",
+      "code": "PGS",
+      "title": "Pigs",
+      "plural": "pigs",
+      "unit_word": "head",
+      "style": "D-DA",
+      "dataverse_doi": "10.7910/DVN/CIVCPB",
+      "frame": [
+        108,
+        30,
+        36,
+        "China"
+      ],
+      "fao_caption": "Pigs",
+      "fao_description": "The domestic pig (Sus domesticus) is mainly raised to provide meat though the leather and hair can also be used. The distribution of pigs is that most influenced by religious and cultural factors, with few occurring in predominantly Islamic countries. Large populations occur in Asia, with China being home to almost half the world’s pigs. Pigs are extremely versatile and are raised in a spectrum of systems ranging from massive, capital-intensive production units to small, labour-intensive family units, in which pigs scavenge for food."
+    },
+    {
+      "id": "chickens",
+      "code": "CHK",
+      "title": "Chickens",
+      "plural": "chickens",
+      "unit_word": "birds",
+      "style": "D-DA-BIRDS",
+      "dataverse_doi": "10.7910/DVN/SXHLF3",
+      "frame": [
+        -90,
+        37,
+        36,
+        "the eastern United States"
+      ],
+      "fao_caption": "Chicken",
+      "fao_description": "Chickens (Gallus gallus domesticus) were domesticated from the red junglefowl (Gallus gallus) in Asia around some 5,000 years ago. Chickens are undoubtedly the most ubiquitous and abundant species of domestic livestock and occur more or less everywhere that humans do. In intensive systems they tend to be raised either for eggs (layers) or meat (broilers) but in small-scale systems they tend to be dual purpose. With short lifecycles and potentially high feed conversion ratios chicken production can be rapidly increased to meet rising demand for animal source foods. They are consequently the fastest-growing livestock sub-sector."
+    },
+    {
+      "id": "ducks",
+      "code": "DCK",
+      "title": "Ducks",
+      "plural": "ducks",
+      "unit_word": "birds",
+      "style": "D-DA-BIRDS",
+      "dataverse_doi": "10.7910/DVN/S9ONXV",
+      "frame": [
+        106,
+        16,
+        30,
+        "Southeast Asia"
+      ],
+      "fao_caption": "Duck",
+      "fao_description": "Most farmed ducks have their origins in mallards (Anas platyrhynchos) from which they were first domesticated in Southeast Asia at least 4,000 years ago. Their distribution is more localized than is that of chickens and they are far more numerous in areas with abundant water. They are particularly numerous in Bangladesh, China and Southeast Asia but are also popular in Egypt, Nigeria and much of Europe, particularly in western France. Breeds vary greatly depending on location and whether they are specialized for meat, egg or feather production or whether they are multipurpose. They are raised in a great variety of production systems ranging from small numbers of birds held in mixed farms, to vast flocks that are transported in lories to clear up paddy fields following rice harvests."
+    },
+    {
+      "id": "horses",
+      "code": "HRS",
+      "title": "Horses",
+      "plural": "horses",
+      "unit_word": "head",
+      "style": "D-DA",
+      "dataverse_doi": "10.7910/DVN/JJGCTX",
+      "frame": [
+        -95,
+        17,
+        28,
+        "Mexico and Central America"
+      ],
+      "fao_caption": "Horse",
+      "fao_description": "The horse (Equus ferus caballus) was domesticated in the Eurasian steppes around 4,000 BC. In early times the horse was an essential form of land transport and traction but also provided meat, hair and leather. They quickly found their use in military operations and were the principle vehicle of warfare up until the end o f the Great War. Horses still fulfill these traditional roles in many parts of South America, Asia, Africa and Eastern Europe. Elsewhere it is of great economic importance to sport and leisure industries. Horses are not ruminants like cattle, sheep and goats but break down the cellulose in plant material through hindgut fermentation by symbiotic bacteria in the cecum."
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "all-livestock",
+      "code": "ALL-LU",
+      "title": "All livestock (livestock units)",
+      "plural": "livestock units",
+      "unit_word": "LSU",
+      "style": "D-DA-ALL",
+      "frame": [
+        20,
+        15,
+        300,
+        "the world"
+      ],
+      "fao_caption": "All LU",
+      "fao_description": "All LU"
+    }
+  ],
+  "palettes": {
+    "D-DA": {
+      "source": "https://storage.googleapis.com/fao-gismgr-glw4-data/DATA/GLW4/STYLE/GLW4.D-DA.json",
+      "classes": [
+        {
+          "min": 0,
+          "max": 1.0,
+          "color": "#fff5d1",
+          "fao_label": "less than 1 head/km²"
+        },
+        {
+          "min": 1.0,
+          "max": 5.0,
+          "color": "#ffebd6",
+          "fao_label": "1 - 5 head/km²"
+        },
+        {
+          "min": 5.0,
+          "max": 10.0,
+          "color": "#edbfa4",
+          "fao_label": "5 - 10 head/km²"
+        },
+        {
+          "min": 10.0,
+          "max": 20.0,
+          "color": "#e69b65",
+          "fao_label": "10 - 20 head/km²"
+        },
+        {
+          "min": 20.0,
+          "max": 50.0,
+          "color": "#db6c4d",
+          "fao_label": "20 - 50 head/km²"
+        },
+        {
+          "min": 50.0,
+          "max": 100.0,
+          "color": "#d43b24",
+          "fao_label": "50 - 100 head/km²"
+        },
+        {
+          "min": 100.0,
+          "max": 250.0,
+          "color": "#a80000",
+          "fao_label": "100 - 250 head/km²"
+        },
+        {
+          "min": 250.0,
+          "max": null,
+          "color": "#610000",
+          "fao_label": "greater than 250 head/km²"
+        }
+      ]
+    },
+    "D-DA-BIRDS": {
+      "source": "https://storage.googleapis.com/fao-gismgr-glw4-data/DATA/GLW4/STYLE/GLW4.D-DA-BIRDS.json",
+      "classes": [
+        {
+          "min": 0,
+          "max": 1.0,
+          "color": "#fff5d1",
+          "fao_label": "less than 1 birds/km²"
+        },
+        {
+          "min": 1.0,
+          "max": 50.0,
+          "color": "#ffff91",
+          "fao_label": "1 - 50 birds/km²"
+        },
+        {
+          "min": 50.0,
+          "max": 100.0,
+          "color": "#ffd37f",
+          "fao_label": "50 - 100 birds/km²"
+        },
+        {
+          "min": 100.0,
+          "max": 250.0,
+          "color": "#f5bf36",
+          "fao_label": "100 - 250 birds/km²"
+        },
+        {
+          "min": 250.0,
+          "max": 500.0,
+          "color": "#dba300",
+          "fao_label": "250 - 500 birds/km²"
+        },
+        {
+          "min": 500.0,
+          "max": 1000.0,
+          "color": "#cf7a1f",
+          "fao_label": "500 - 1 000 birds/km²"
+        },
+        {
+          "min": 1000.0,
+          "max": 2500.0,
+          "color": "#ad5313",
+          "fao_label": "1 000 - 2 500 birds/km²"
+        },
+        {
+          "min": 2500.0,
+          "max": 10000.0,
+          "color": "#8a2e0a",
+          "fao_label": "2 500 - 10 000 birds/km²"
+        },
+        {
+          "min": 10000.0,
+          "max": null,
+          "color": "#610000",
+          "fao_label": "greater than 10 000 birds/km²"
+        }
+      ]
+    },
+    "D-DA-ALL": {
+      "source": "https://storage.googleapis.com/fao-gismgr-glw4-data/DATA/GLW4/STYLE/GLW4.D-DA-ALL.json",
+      "classes": [
+        {
+          "min": 0,
+          "max": 1.0,
+          "color": "#fff5d1",
+          "fao_label": "less than 1 LSU/km²"
+        },
+        {
+          "min": 1.0,
+          "max": 5.0,
+          "color": "#ffebd6",
+          "fao_label": "1 - 5 LSU/km²"
+        },
+        {
+          "min": 5.0,
+          "max": 10.0,
+          "color": "#edbfa4",
+          "fao_label": "5 - 10 LSU/km²"
+        },
+        {
+          "min": 10.0,
+          "max": 20.0,
+          "color": "#e69b65",
+          "fao_label": "10 - 20 LSU/km²"
+        },
+        {
+          "min": 20.0,
+          "max": 50.0,
+          "color": "#db6c4d",
+          "fao_label": "20 - 50 LSU/km²"
+        },
+        {
+          "min": 50.0,
+          "max": 100.0,
+          "color": "#d43b24",
+          "fao_label": "50 - 100 LSU/km²"
+        },
+        {
+          "min": 100.0,
+          "max": 250.0,
+          "color": "#a80000",
+          "fao_label": "100 - 250 LSU/km²"
+        },
+        {
+          "min": 250.0,
+          "max": null,
+          "color": "#610000",
+          "fao_label": "greater than 250 LSU/km²"
+        }
+      ]
+    }
+  }
+}

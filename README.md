@@ -1,97 +1,113 @@
-# Portolan Catalog Template
+# GLW4 (Gridded Livestock of the World v4): Portolan mirror
 
-A starting point for a [Portolan](https://www.portolan-sdi.org/) catalog whose
-metadata lives in git. Click **Use this template**, work through
-[SETUP.md](SETUP.md), and you have a repository whose CI validates every change
-before it publishes.
+The build tools and the tracked metadata of a [Portolan](https://www.portolan-sdi.org/)
+catalog of FAO's [Gridded Livestock of the World v4](https://data.apps.fao.org/catalog/iso/15f8c56c-5499-45d5-bd89-59ef6c026704)
+(GLW4), reference year 2015: modelled global distributions of cattle,
+buffaloes, sheep, goats, pigs, chickens, ducks and horses at 5 arc minutes,
+as animals per pixel and per km², plus FAO's all-livestock layer in livestock
+units.
 
-**`catalog/` is the published catalog.** Everything in it is published.
-Everything outside it never is. That boundary is the whole publish contract,
-and `tools/publish.py` has no flag or config key that widens it.
+- Published catalog: <https://data.source.coop/portolan-mirrors/glw4/catalog.json>
+  ([data browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/glw4/catalog.json),
+  [Source Cooperative](https://source.coop/portolan-mirrors/glw4))
+- Source: FAO's GIS Manager workspace `GLW4`, whose GeoTIFFs sit in the
+  public Google Cloud Storage bucket `fao-gismgr-glw4-data`
+- Tracking issue: [portolan-data#156](https://github.com/portolan-sdi/portolan-data/issues/156)
+- Contact: nissim@radiant.earth
 
-## Three kinds of file
+## What it publishes
 
-| Kind | Where | Example |
-|---|---|---|
-| Tracked and published | inside `catalog/` | STAC JSON, `README.md`, `AGENTS.md`, thumbnails, logos |
-| Tracked, never published | outside `catalog/` | `tools/`, `tests/`, `docs/`, this README, `catalog.publish.yaml` |
-| Neither | gitignored | GeoParquet, COGs, PMTiles, credentials |
+Nine collections: one per species, each with two items (`<species>-2015-number`,
+FAO mapset `N-DA-10KM`, and `<species>-2015-density`, mapset `D-DA`), and
+`all-livestock`, FAO's `ALL-LU` layer as one collection-level COG.
 
-The data lives in object storage next to the published metadata. The
-repository references it by URL and never stores it.
+FAO's files are already cloud-optimized GeoTIFFs served with range requests
+and CORS, so they are linked in place with FAO's size and MD5
+(`file:checksum`), nodata, unit and valid-pixel statistics. Nothing of FAO's
+is copied. This repository publishes the STAC tree, an `items.parquet`
+(stac-geoparquet) per species, one RGBA overview COG per collection in FAO's
+own colour map, a MapLibre style, a framed thumbnail, the docs, and the sync
+state: about 7 MB in all.
 
-## Layout
+Not mirrored: the areal-weighted (AW) layers and the Harvard Dataverse
+deposits, which could not be read when this mirror was built (see the
+[catalog README](catalog/README.md#gaps)).
 
-| Path | What it is |
-|---|---|
-| `catalog/` | The published tree, synced 1:1 to object storage |
-| `catalog.publish.yaml` | Where it publishes, and under what public URL |
-| `tools/publish.py` | The sync. Dry run by default |
-| `tools/upload_data.py` | The data upload. Dry run by default |
-| `tests/` | The gates CI runs on every pull request |
-| `docs/conformance.md` | Any validator finding this catalog accepts, and why |
-| `SETUP.md` | The checklist. Delete it when you are done |
+## Licence
 
-## Publish
+The data is FAO's. FAO's catalog record and its GISMGR workspace say CC BY 4.0;
+the Harvard Dataverse deposits of the same species say CC0 1.0 in their
+DataCite records. This mirror links FAO's files and applies CC BY 4.0, the
+more restrictive of the two. The code here is under the [LICENSE](LICENSE).
 
-```bash
-python3 tools/publish.py            # dry run: what would change
-python3 tools/publish.py --confirm  # upload; needs AWS credentials
-```
+## Build
 
-It never deletes. Removing a file from `catalog/` does not unpublish it, so
-delete the object yourself if that is what you meant.
-
-## Upload the data
-
-The data is too large for git, so it lives outside `catalog/`.
-`tools/upload_data.py` carries it to the same bucket prefix. Set `data_dir` in
-`catalog.publish.yaml` to the directory that holds it.
+Prerequisites: Python 3.12, the GDAL command-line tools (`gdalwarp`, for the
+thumbnails; `apt install gdal-bin`), and Node.js for the STAC validator.
 
 ```bash
-python3 tools/upload_data.py            # dry run: what would change
-python3 tools/upload_data.py --confirm  # upload; needs AWS credentials
-```
-
-Both scripts share one set of rules. `upload_data.py` imports the sentinel
-guard, the content types, the change detection, and the upload pool from
-`publish.py`. It changes one thing, the directory it walks. Only the suffixes
-in its allow-list upload, so staged scratch files stay out of the bucket.
-
-## Test
-
-```bash
-python3 tests/run_all.py
-```
-
-| Gate | What it checks |
-|---|---|
-| `test_setup.py` | Template placeholders are all edited, or all untouched |
-| `test_links.py` | Every relative link and asset href resolves |
-| `test_publish.py` | Nothing outside `catalog/` can be uploaded |
-| `test_upload_data.py` | Only staged files with an allowed suffix upload |
-| `test_stac_valid.py` | Valid STAC 1.1.0 and declared extensions, via `stac-node-validator` |
-| `test_conformance.py` | Portolan conformance, via `rashid` |
-
-Both validator gates fail when their tools are absent. CI installs both.
-For local runs, install them first (Node.js 22.12.0 or newer is required):
-
-```bash
-python -m pip install 'rashid>=0.5.2,<0.6.0'
+uv venv -p 3.12 .venv
+uv pip install -p .venv -r requirements.txt 'rashid>=0.5.2,<0.6.0'
 npm install --global stac-node-validator@2.0.0
+source .venv/bin/activate          # puts rashid on PATH for the gates
+python tools/sync.py               # list, download what changed, overviews, build
+python tests/run_all.py            # gates on the full tree
+DOCS_BASE=catalog python tests/test_doc_queries.py
 ```
 
-## What this template does not decide
+A first run downloads FAO's 17 GeoTIFFs (about 170 MB, free) into
+`work/cache/`. To rebuild the tree from the published state instead, with no
+download: `python tools/build_catalog.py --from-published`.
 
-How a published catalog points back at the repository that maintains it. Three
-encodings are in use across real catalogs and none is standardized, so this
-template ships none of them rather than freezing one in by default. The
-tradeoffs are in
-[portolan-spec#145](https://github.com/portolan-sdi/portolan-spec/issues/145)
-and in the
-[git-backed catalogs guidance](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md).
+| Tool | Does |
+|---|---|
+| `tools/upstream.py` | Lists FAO's bucket and reads the GISMGR raster records; downloads and describes a file |
+| `tools/species.json` | The collections, FAO's species descriptions, FAO's colour maps, thumbnail frames |
+| `tools/make_overview.py` | Builds a collection's RGBA overview COG from its density layer |
+| `tools/make_thumbnail.py` | Renders the framed thumbnail over Esri World Light Gray |
+| `tools/make_icon.py` | Draws the catalog icon (not an FAO logo) |
+| `tools/build_catalog.py` | Writes every STAC object, index, README, agent guide and style |
+| `tools/sync.py` | Runs the above for what changed |
+| `tools/preflight.py` | Refuses a publish of an unbuilt tree, or a local file that does not match its metadata |
+| `tools/publish.py`, `tools/publish_state.py` | Upload the catalog, then the state |
+| `tools/compare_published.py` | Compares every tracked catalog file with its published copy |
 
-## License
+## How this mirror stays current
 
-Apache-2.0, covering the tooling in this repository. The data you catalog
-carries its own license, which belongs in `catalog/README.md`.
+`.github/workflows/sync.yml` runs every Wednesday with no agent or person in
+the loop. GLW4 2015 is a finished release, but FAO replaces files in place
+(the number layers on 2026-06-17, `ALL-LU` on 2025-03-19), so a weekly check
+catches a replacement within a week.
+
+1. It downloads the state the published catalog was built from
+   (`sync/upstream.json` in the bucket).
+2. It lists FAO's bucket (one call) and reads the two GISMGR raster lists.
+3. Files whose size, MD5 and generation match the state are left alone. When
+   nothing changed and no overview or thumbnail is stale, the run stops and
+   publishes nothing.
+4. A new or replaced file is downloaded, checked against the listing's MD5,
+   and described (header and statistics). Only the collections whose density
+   file changed get a new overview and thumbnail. The tree is regenerated.
+5. The job gates the tree with the same tests as CI and publishes the
+   catalog, then the state, so a failed run is retried the next week. A second
+   job commits the tracked files that changed. A third, on every run, checks
+   that the tree rebuilt from the published state equals main and runs the
+   documented queries. A fourth opens an issue on failure (and closes it after
+   a clean run), and leaves a notice when a run published a change.
+
+Credentials come from the org's OIDC role
+(`arn:aws:iam::939788573396:role/source-coop-portolan-mirrors`); the
+repository stores no secret. `publish.yml` publishes main after every push to
+it. `docs-check.yml` runs the documented queries weekly and compares the
+publication with main.
+
+GitHub disables a scheduled workflow after 60 days without repository
+activity. Check the Actions tab when FAO announces a new GLW release.
+
+## Citation
+
+Each collection README gives its Harvard Dataverse dataset DOI (Gilbert,
+Cinardi, Da Re, Wint, Wisser and Robinson, 2022). The method paper is
+Gilbert, M. et al. (2018). Global distribution data for cattle, buffaloes,
+horses, sheep, goats, pigs, chickens and ducks in 2010. Scientific Data 5,
+180227. <https://doi.org/10.1038/sdata.2018.227>
