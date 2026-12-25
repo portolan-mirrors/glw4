@@ -42,8 +42,9 @@ which rebuilds only the affected collections.
 
 If FAO removes a mirrored raster, `tools/sync.py` stops with an error and the
 sync opens an issue: decide whether the collection goes, then edit
-`tools/species.json`. A raster code FAO adds is reported as
-`undocumented_codes` and left out until `tools/species.json` describes it.
+`tools/species.json`. A file FAO adds is reported in the sync summary
+(`unmirrored_files`, and `undocumented_codes` for a new GISMGR raster record)
+and left out until `tools/species.json` describes it.
 
 ### Publishing
 

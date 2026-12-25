@@ -184,12 +184,27 @@ with tempfile.TemporaryDirectory() as TMP:
     extra["mapsets"][bc.DENSITY]["rasters"]["GLEAM3-ALL-LU"] = {"code": "x", "key": new_key}
     extra["files"][new_key] = {"size": 1, "md5": "e" * 32, "generation": "9", "updated": "x"}
     fifth = run(extra)
-    check(fifth["undocumented_codes"] == ["GLEAM3-ALL-LU"], "an unknown raster code is reported")
+    check(fifth["undocumented_codes"] == [f"{bc.DENSITY}/GLEAM3-ALL-LU"],
+          "an unknown raster code is reported")
+    check(fifth["unmirrored_files"] == [new_key], "an unknown raster's file is reported")
     state = json.loads(bc.STATE_FILE.read_text())
     check(new_key not in state["files"], "an unknown raster stays out of the mirrored files")
     check(calls["describe"] == [], "an unknown raster is not downloaded")
     sixth = run(extra)
     check(sixth["changed"] is False, "an unknown raster is not a change on the next run")
+    check(sixth["unmirrored_files"] == [new_key], "an unknown raster is reported on every run")
+
+    known = copy.deepcopy(extra)
+    aw_key = f"{PREFIX}/{bc.NUMBER}/GLW4.{bc.NUMBER}.ALL-LU.tif"
+    known["mapsets"][bc.NUMBER]["rasters"]["ALL-LU"] = {"code": "y", "key": aw_key}
+    known["files"][aw_key] = {"size": 1, "md5": "f" * 32, "generation": "9", "updated": "x"}
+    listing_only = f"{PREFIX}/{bc.DENSITY}/GLW4.{bc.DENSITY}.NEW.tif"
+    known["files"][listing_only] = {"size": 1, "md5": "d" * 32, "generation": "9", "updated": "x"}
+    seventh = run(known)
+    check(f"{bc.NUMBER}/ALL-LU" in seventh["undocumented_codes"],
+          "a known code in a mapset its collection does not use is reported")
+    check(seventh["unmirrored_files"] == sorted([new_key, aw_key, listing_only]),
+          "a listed file with no raster record is reported")
 
 if errors:
     print(f"\n{len(errors)} check(s) failed")

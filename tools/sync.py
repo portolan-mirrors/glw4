@@ -128,9 +128,11 @@ def main() -> int:
         "countries": dict(prev.get("countries", {})),
     }
     species = bc.load_species()
-    # Only the files tools/species.json describes are mirrored: a raster FAO
-    # adds is reported (undocumented_codes) and stays out of the state, so it
-    # neither blocks the gate nor counts as a change every week.
+    # Only the files tools/species.json describes are mirrored. Every other
+    # .tif in the listing is reported (unmirrored_files; a GISMGR raster record
+    # that no collection uses also in undocumented_codes, as mapset/code) and
+    # stays out of the state, so it neither blocks the gate nor counts as a
+    # change every week.
     mirrored = {snap["mapsets"].get(m, {}).get("rasters", {}).get(sp["code"], {}).get("key")
                 for sp in species for m in bc.measures(sp)}
     added, replaced = [], []
@@ -150,9 +152,10 @@ def main() -> int:
     records_changed = prev.get("mapsets") != snap["mapsets"]
 
     recomputed: list[str] = []
-    documented = {s["code"] for s in species}
-    undocumented = sorted({c for m in snap["mapsets"].values() for c in m["rasters"]}
-                          - documented)
+    documented = {(m, sp["code"]) for sp in species for m in bc.measures(sp)}
+    undocumented = sorted(f"{m}/{c}" for m, rec in snap["mapsets"].items()
+                          for c in rec["rasters"] if (m, c) not in documented)
+    unmirrored = sorted(set(snap["files"]) - mirrored)
     for s in species:
         if s["kind"] != "species":
             continue
@@ -208,7 +211,8 @@ def main() -> int:
     summary = {"added": added, "replaced": replaced, "removed": removed,
                "records_changed": records_changed, "derivatives_rebuilt": rebuilt,
                "recomputed": recomputed,
-               "undocumented_codes": undocumented, "changed": changed}
+               "undocumented_codes": undocumented, "unmirrored_files": unmirrored,
+               "changed": changed}
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY.write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))

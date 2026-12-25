@@ -292,7 +292,7 @@ jobs:
           fi
           if [ "$PUBLISHED" = "true" ]; then
             notice="Sync published a change"
-            body="The sync rebuilt and published a change: $RUN_URL. The run's log lists added and replaced files and any raster code tools/species.json does not know (undocumented_codes): read FAO's catalog record and GISMGR records for what changed, add a new species to tools/species.json, then run the workflow with force."
+            body="The sync rebuilt and published a change: $RUN_URL. The run's log lists added and replaced files and any file or raster record tools/species.json does not cover (unmirrored_files, undocumented_codes): read FAO's catalog record and GISMGR records for what changed, add a new species to tools/species.json, then run the workflow with force."
             number=$(find_issue "$notice")
             if [ -n "$number" ]; then
               gh issue comment "$number" --body "$body"
