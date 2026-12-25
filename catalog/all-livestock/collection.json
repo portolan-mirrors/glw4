@@ -1,0 +1,327 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/alternate-assets/v1.2.0/schema.json"
+  ],
+  "id": "all-livestock",
+  "title": "GLW4 all livestock in livestock units, 2015",
+  "description": "FAO's GLW4 `ALL-LU` layer for 2015: all livestock in livestock units (LSU) per km², on the 5 arc-minute grid. FAO does not document which species or conversion factors it adds up. One COG, linked in place on FAO's bucket, as a collection-level asset. Read the [agent guide](AGENTS.md) before you query.",
+  "keywords": [
+    "livestock",
+    "GLW4",
+    "Gridded Livestock of the World",
+    "FAO",
+    "2015",
+    "5 arc minutes",
+    "global",
+    "dasymetric",
+    "Random Forest",
+    "livestock units",
+    "LSU"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Food and Agriculture Organization of the United Nations (FAO)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.fao.org/livestock-systems/global-distributions/en/",
+      "description": "Produces GLW4 with its partners and serves the GeoTIFFs from its GIS Manager (GISMGR) workspace GLW4, under CC BY 4.0 per its catalog record."
+    },
+    {
+      "name": "Université libre de Bruxelles (ULB)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.ulb.be/",
+      "description": "Affiliation of Marius Gilbert, first author of the GLW4 2015 datasets on Harvard Dataverse."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/glw4",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this mirror's STAC items, item index, overviews and documentation. The GeoTIFFs stay in FAO's bucket."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "roles": [
+        "maintainer"
+      ],
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-01T00:00:00Z",
+          "2015-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T05:48:02Z",
+  "glw4:source_updated": "2025-03-19T14:47:17.782Z",
+  "glw4:reference_year": 2015,
+  "sci:publications": [
+    {
+      "doi": "10.1038/sdata.2018.227",
+      "citation": "Gilbert, M., Nicolas, G., Cinardi, G., Van Boeckel, T. P., Vanwambeke, S. O., Wint, G. R. W. & Robinson, T. P. (2018). Global distribution data for cattle, buffaloes, horses, sheep, goats, pigs, chickens and ducks in 2010. Scientific Data 5, 180227."
+    },
+    {
+      "doi": "10.1371/journal.pone.0150424",
+      "citation": "Nicolas, G., Robinson, T. P., Wint, G. R. W., Conchedda, G., Cinardi, G. & Gilbert, M. (2016). Using Random Forest to Improve the Downscaling of Global Livestock Census Data. PLOS ONE 11(3), e0150424."
+    },
+    {
+      "doi": "10.1371/journal.pone.0133381",
+      "citation": "Gilbert, M., Conchedda, G., Van Boeckel, T. P., Cinardi, G., Linard, C., Nicolas, G., Thanapongtharm, W., D'Aietti, L., Wint, W., Newman, S. H. & Robinson, T. P. (2015). Income Disparities and the Global Distribution of Intensively Farmed Chicken and Pigs. PLOS ONE 10(7), e0133381."
+    }
+  ],
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Gridded Livestock of the World v4 (GLW4), 2015"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Gridded Livestock of the World v4 (GLW4), 2015"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.apps.fao.org/catalog/iso/15f8c56c-5499-45d5-bd89-59ef6c026704",
+      "type": "text/html",
+      "title": "FAO catalog record: Gridded livestock density (Global - 2015 - 10 km) - GLW4"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/GLW4/mapsets/D-DA/rasters",
+      "type": "application/json",
+      "title": "FAO GISMGR raster records of the D-DA mapset"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://www.fao.org/livestock-systems/global-distributions/en/",
+      "type": "text/html",
+      "title": "FAO Livestock Systems: global distributions"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/glw4/all-livestock/collection.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/glw4",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/glw4/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/glw4",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ],
+  "assets": {
+    "data": {
+      "href": "https://storage.googleapis.com/fao-gismgr-glw4-data/DATA/GLW4/MAPSET/D-DA/GLW4.D-DA.ALL-LU.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "All livestock, 2015: livestock units per km²",
+      "description": "FAO's GeoTIFF `GLW4.D-DA.ALL-LU`, linked in place on FAO's public Cloud Storage bucket. Values are livestock units (LSU) per km² (float32); -9999.0 is nodata. Cloud-optimized upstream (LZW, 256 px tiles, 5 internal overviews).",
+      "file:size": 13132095,
+      "file:checksum": "d501103a8b7b2c91f25f7d3a66686e10dc1ec3",
+      "alternate:name": "HTTPS",
+      "alternate": {
+        "gs": {
+          "href": "gs://fao-gismgr-glw4-data/DATA/GLW4/MAPSET/D-DA/GLW4.D-DA.ALL-LU.tif",
+          "alternate:name": "Google Cloud Storage (anonymous)"
+        }
+      },
+      "data_type": "float32",
+      "nodata": -9999.0,
+      "unit": "LSU/km2",
+      "statistics": {
+        "minimum": 1.4264676106989782e-09,
+        "maximum": 3117.249755859375,
+        "mean": 11.294423455737236,
+        "stddev": 28.61302305487518,
+        "valid_percent": 21.3773
+      },
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        2160,
+        4320
+      ],
+      "proj:transform": [
+        0.08333333333333333,
+        0.0,
+        -180.0,
+        0.0,
+        -0.08333333333333333,
+        90.0
+      ]
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: GLW4 all livestock in livestock units, 2015, density classes",
+      "description": "FAO's `GLW4.D-DA.ALL-LU` density layer classed with FAO's own GISMGR colour map (`D-DA-ALL`, 8 classes) and stored as an 8-bit RGBA COG on the same 5 arc-minute grid. Nodata and zero are transparent. It is a picture of the data: read values from the data asset. Built by `tools/make_overview.py`.",
+      "file:size": 796883,
+      "file:checksum": "d50110b02cc382115aa52b8297890f6fddb6fa",
+      "start_datetime": "2015-01-01T00:00:00Z",
+      "end_datetime": "2015-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        2160,
+        4320
+      ],
+      "proj:transform": [
+        0.08333333333333333,
+        0,
+        -180.0,
+        0,
+        -0.08333333333333333,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "glw4:legend": [
+        {
+          "color": "#fff5d1",
+          "label": "above 0 to 1 LSU/km²"
+        },
+        {
+          "color": "#ffebd6",
+          "label": "above 1 to 5 LSU/km²"
+        },
+        {
+          "color": "#edbfa4",
+          "label": "above 5 to 10 LSU/km²"
+        },
+        {
+          "color": "#e69b65",
+          "label": "above 10 to 20 LSU/km²"
+        },
+        {
+          "color": "#db6c4d",
+          "label": "above 20 to 50 LSU/km²"
+        },
+        {
+          "color": "#d43b24",
+          "label": "above 50 to 100 LSU/km²"
+        },
+        {
+          "color": "#a80000",
+          "label": "above 100 to 250 LSU/km²"
+        },
+        {
+          "color": "#610000",
+          "label": "above 250 LSU/km²"
+        }
+      ]
+    },
+    "style": {
+      "href": "./styles/all-livestock.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "GLW4 all livestock in livestock units, 2015: density (LSU/km²)",
+      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA-ALL colour map. The legend is in the overview asset's `glw4:legend` and the README.",
+      "file:size": 1919,
+      "file:checksum": "d50110f04d8fd1472e055602b17e85a7059478"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "GLW4 all livestock in livestock units, 2015 over the world, from the overview",
+      "description": "1024 x 683 px PNG: the overview's colours over Esri's World Light Gray canvas in Web Mercator, rendered by `tools/make_thumbnail.py`.",
+      "file:size": 228368,
+      "file:checksum": "d501104cda58aea21ea493b9e528fad934b5b4"
+    }
+  }
+}

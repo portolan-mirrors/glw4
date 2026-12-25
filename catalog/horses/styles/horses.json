@@ -1,0 +1,73 @@
+{
+  "version": 8,
+  "name": "GLW4 horses, 2015: density (head/km²)",
+  "metadata": {
+    "portolan:description": "GLW4 horses, 2015, from the collection's RGBA overview COG, in FAO's 8 density classes (head/km², colours from FAO's GISMGR style D-DA). Nodata and zero are transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "glw4:legend": [
+      {
+        "color": "#fff5d1",
+        "label": "above 0 to 1 head/km²"
+      },
+      {
+        "color": "#ffebd6",
+        "label": "above 1 to 5 head/km²"
+      },
+      {
+        "color": "#edbfa4",
+        "label": "above 5 to 10 head/km²"
+      },
+      {
+        "color": "#e69b65",
+        "label": "above 10 to 20 head/km²"
+      },
+      {
+        "color": "#db6c4d",
+        "label": "above 20 to 50 head/km²"
+      },
+      {
+        "color": "#d43b24",
+        "label": "above 50 to 100 head/km²"
+      },
+      {
+        "color": "#a80000",
+        "label": "above 100 to 250 head/km²"
+      },
+      {
+        "color": "#610000",
+        "label": "above 250 head/km²"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "glw4": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/glw4/horses/overview.tif",
+      "attribution": "GLW4, FAO (CC BY 4.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "glw4",
+      "type": "raster",
+      "source": "glw4",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}

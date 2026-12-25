@@ -1,37 +1,61 @@
-# AGENTS.md — Example Catalog
+# Gridded Livestock of the World v4 (GLW4), 2015: agent guide
 
-Guidance for AI agents and automated clients working with this catalog.
+Every claim here is quoted from FAO's metadata or measured from the files. Read a collection's guide for what differs there.
 
-**One rule survives every edit to this file.** Every claim here is either quoted
-from a source or measured from the data. If you cannot point at where a fact
-came from, it does not belong in this file. An agent acting on an invented join
-key or an invented column name produces a confident wrong answer, and nothing
-downstream catches it.
+## Layout
 
-## What this catalog holds
+One collection per species, plus `all-livestock`. A species collection has two items, `<collection>-2015-number` and `<collection>-2015-density`, and an `items.parquet` index. Every data href points at FAO's bucket (`https://storage.googleapis.com/fao-gismgr-glw4-data/...`, CORS `*`, range requests); overviews, styles and indexes are under `https://data.source.coop/portolan-mirrors/glw4/`.
 
-TODO(setup): the collections, and what each one covers. Name the public root
-URL so a client that arrived here by another route can orient itself.
+All 16 species items at once (DuckDB cannot glob over HTTPS, so list the files):
 
-## How to read it
+```sql
+SELECT collection, id, assets.data."file:size" AS bytes
+FROM read_parquet([
+  'https://data.source.coop/portolan-mirrors/glw4/cattle/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/buffaloes/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/sheep/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/goats/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/pigs/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/chickens/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/ducks/items.parquet',
+  'https://data.source.coop/portolan-mirrors/glw4/horses/items.parquet'
+])
+ORDER BY collection, id;
+```
 
-TODO(setup): one worked query per format you publish, each one run against the
-published files before it was written down.
+## Grid and CRS
 
-## Join keys
+EPSG:4326, 4320 x 2160 pixels of 1/12 degree, from -180 to 180 and -90 to 90, the same grid in every file. A pixel's area shrinks with the cosine of its latitude, so a density map and a number map look different near the poles. Reproject only for display.
 
-TODO(setup): the columns that join collections to each other, and their types.
-State which side is unique. If no two collections join, say that instead.
+## Values
 
-## Quirks that produce silently wrong answers
+- `number` items (FAO mapset `N-DA-10KM`): animals per pixel, float32, nodata -3.3999999521443642e+38. Sum these for totals.
+- `density` items (mapset `D-DA`, unit `head/km²`): animals per km², float32, nodata -9999.0. FAO's GISMGR description of this mapset repeats the "number of animal per pixel" sentence of the number mapset; the unit, not the sentence, is right. Measured by `tools/sync.py` on the cattle layers: density divided by (number / spherical pixel area in km²) has a median of 1.0035.
+- Chickens and ducks count birds; FAO's colour map labels them birds/km².
+- For cattle, buffaloes, sheep and goats the density layer leaves out pixels the number layer fills; each collection guide gives how many and how many animals.
+- Read with `masked=True` (rasterio): the two nodata values differ.
 
-TODO(setup): the traps. A projection that is not WGS84, so lengths come out in
-feet. A column whose name differs from the one the source documentation uses. A
-category field with inconsistent casing. A geometry column that GDAL names
-`geometry_bbox` where the query you copied says `bbox`. These are the entries
-that earn this file, so write them as you find them.
+## Read a region
 
-## Structure
+A window read fetches only the tiles it needs. Cattle in a box over central and eastern Brazil:
 
-Assets and structural links resolve relative to the object that carries them.
-Catalogs here carry no `self` link, so a client tracks its own location.
+```python
+import duckdb, rasterio
+from rasterio.windows import from_bounds
+rows = duckdb.execute("""
+    SELECT "glw4:measure", assets.data.href
+    FROM read_parquet('https://data.source.coop/portolan-mirrors/glw4/cattle/items.parquet')""").fetchall()
+href = dict(rows)['number']
+with rasterio.open(href) as ds:
+    win = from_bounds(-72, -27, -32, -1, ds.transform)
+    head = ds.read(1, window=win, masked=True)
+print(f"{head.sum(dtype='float64') / 1e6:,.1f} million head in lon -72 to -32, lat -27 to -1")
+```
+
+## Join to countries
+
+No file carries a country code. Rasterize boundaries onto the grid, as the [README](README.md#quick-start-cattle-per-country) does with Natural Earth.
+
+## Provenance and sync
+
+State: [https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json](https://data.source.coop/portolan-mirrors/glw4/sync/upstream.json) holds FAO's listing (size, MD5, generation), the GISMGR records, each file's header and statistics, and the overview records. `file:checksum` is FAO's MD5 as a multihash. `updated` is the last rebuild, `glw4:source_updated` FAO's upload time. Licence: CC BY 4.0 (see the README for the Dataverse CC0 note).

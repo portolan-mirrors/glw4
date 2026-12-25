@@ -2,15 +2,22 @@
   "type": "Catalog",
   "stac_version": "1.1.0",
   "stac_extensions": [
-    "https://schemas.portolan-sdi.org/portolan/v0.2.0/schema.json"
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json"
   ],
-  "id": "example-catalog",
-  "title": "Example Catalog",
-  "description": "TODO(setup): one or two sentences saying what this catalog holds, who produced the data, and who it is for. A person and an agent both read this first.",
+  "id": "glw4",
+  "title": "Gridded Livestock of the World v4 (GLW4), 2015",
+  "description": "A Portolan mirror of FAO's [Gridded Livestock of the World v4](https://data.apps.fao.org/catalog/iso/15f8c56c-5499-45d5-bd89-59ef6c026704): modelled 2015 distributions of cattle, buffaloes, sheep, goats, pigs, chickens, ducks and horses at 5 arc minutes, as animals per pixel and per km², plus FAO's all-livestock layer in livestock units. The GeoTIFFs are linked in place on FAO's bucket. Read the [agent guide](AGENTS.md) before you query.",
+  "updated": "2026-12-25T05:48:02Z",
   "links": [
     {
       "rel": "root",
       "href": "./catalog.json",
+      "type": "application/json",
+      "title": "Gridded Livestock of the World v4 (GLW4), 2015"
+    },
+    {
+      "rel": "self",
+      "href": "https://data.source.coop/portolan-mirrors/glw4/catalog.json",
       "type": "application/json"
     },
     {
@@ -26,14 +33,100 @@
       "title": "Catalog agent guide"
     },
     {
+      "rel": "child",
+      "href": "./cattle/collection.json",
+      "type": "application/json",
+      "title": "GLW4 cattle, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./buffaloes/collection.json",
+      "type": "application/json",
+      "title": "GLW4 buffaloes, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./sheep/collection.json",
+      "type": "application/json",
+      "title": "GLW4 sheep, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./goats/collection.json",
+      "type": "application/json",
+      "title": "GLW4 goats, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./pigs/collection.json",
+      "type": "application/json",
+      "title": "GLW4 pigs, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./chickens/collection.json",
+      "type": "application/json",
+      "title": "GLW4 chickens, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./ducks/collection.json",
+      "type": "application/json",
+      "title": "GLW4 ducks, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./horses/collection.json",
+      "type": "application/json",
+      "title": "GLW4 horses, 2015"
+    },
+    {
+      "rel": "child",
+      "href": "./all-livestock/collection.json",
+      "type": "application/json",
+      "title": "GLW4 all livestock in livestock units, 2015"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.apps.fao.org/catalog/iso/15f8c56c-5499-45d5-bd89-59ef6c026704",
+      "type": "text/html",
+      "title": "FAO catalog record: Gridded livestock density (Global - 2015 - 10 km) - GLW4"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/glw4/catalog.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
       "rel": "vcs",
-      "href": "https://github.com/TODO(setup)",
+      "href": "https://github.com/portolan-mirrors/glw4",
+      "type": "text/html",
       "title": "Source repository"
     },
     {
       "rel": "issues",
-      "href": "https://github.com/TODO(setup)/issues",
-      "title": "Issue tracker"
+      "href": "https://github.com/portolan-mirrors/glw4/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/glw4",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    },
+    {
+      "rel": "icon",
+      "href": "./_assets/icon.png",
+      "type": "image/png",
+      "title": "FAO's density colours over a globe outline (not an FAO logo)"
     }
   ]
 }

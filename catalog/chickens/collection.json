@@ -1,0 +1,348 @@
+{
+  "type": "Collection",
+  "stac_version": "1.1.0",
+  "stac_extensions": [
+    "https://schemas.portolan-sdi.org/portolan/v0.3.0/schema.json",
+    "https://stac-extensions.github.io/file/v2.1.0/schema.json",
+    "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+    "https://stac-extensions.github.io/scientific/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/contacts/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/item-assets/v1.0.0/schema.json"
+  ],
+  "id": "chickens",
+  "title": "GLW4 chickens, 2015",
+  "description": "Modelled distribution of chickens in 2015 from FAO's Gridded Livestock of the World v4, at 5 arc minutes (about 10 km at the equator). Two items, both linked in place on FAO's bucket: the number of animals per pixel and the density per km². Read the [agent guide](AGENTS.md) before you query: sum the number layer, not the density layer.",
+  "keywords": [
+    "livestock",
+    "GLW4",
+    "Gridded Livestock of the World",
+    "FAO",
+    "2015",
+    "5 arc minutes",
+    "global",
+    "dasymetric",
+    "Random Forest",
+    "chickens",
+    "chicken"
+  ],
+  "license": "CC-BY-4.0",
+  "providers": [
+    {
+      "name": "Food and Agriculture Organization of the United Nations (FAO)",
+      "roles": [
+        "producer",
+        "licensor"
+      ],
+      "url": "https://www.fao.org/livestock-systems/global-distributions/en/",
+      "description": "Produces GLW4 with its partners and serves the GeoTIFFs from its GIS Manager (GISMGR) workspace GLW4, under CC BY 4.0 per its catalog record."
+    },
+    {
+      "name": "Université libre de Bruxelles (ULB)",
+      "roles": [
+        "producer"
+      ],
+      "url": "https://www.ulb.be/",
+      "description": "Affiliation of Marius Gilbert, first author of the GLW4 2015 datasets on Harvard Dataverse."
+    },
+    {
+      "name": "Portolan Mirrors",
+      "roles": [
+        "host"
+      ],
+      "url": "https://source.coop/portolan-mirrors/glw4",
+      "email": "nissim@radiant.earth",
+      "description": "Maintains this mirror's STAC items, item index, overviews and documentation. The GeoTIFFs stay in FAO's bucket."
+    }
+  ],
+  "contacts": [
+    {
+      "name": "Portolan Mirrors",
+      "organization": "Portolan Mirrors",
+      "roles": [
+        "maintainer"
+      ],
+      "emails": [
+        {
+          "value": "nissim@radiant.earth"
+        }
+      ]
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          -180.0,
+          -90.0,
+          180.0,
+          90.0
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2015-01-01T00:00:00Z",
+          "2015-12-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "updated": "2026-12-25T05:48:02Z",
+  "glw4:source_updated": "2026-06-17T13:40:26.595Z",
+  "glw4:reference_year": 2015,
+  "sci:doi": "10.7910/DVN/SXHLF3",
+  "sci:citation": "Gilbert, M., Cinardi, G., Da Re, D., Wint, W. G. R., Wisser, D. & Robinson, T. P. (2022). Global chickens distribution in 2015 (5 minutes of arc). Harvard Dataverse, V1. https://doi.org/10.7910/DVN/SXHLF3",
+  "sci:publications": [
+    {
+      "doi": "10.1038/sdata.2018.227",
+      "citation": "Gilbert, M., Nicolas, G., Cinardi, G., Van Boeckel, T. P., Vanwambeke, S. O., Wint, G. R. W. & Robinson, T. P. (2018). Global distribution data for cattle, buffaloes, horses, sheep, goats, pigs, chickens and ducks in 2010. Scientific Data 5, 180227."
+    },
+    {
+      "doi": "10.1371/journal.pone.0150424",
+      "citation": "Nicolas, G., Robinson, T. P., Wint, G. R. W., Conchedda, G., Cinardi, G. & Gilbert, M. (2016). Using Random Forest to Improve the Downscaling of Global Livestock Census Data. PLOS ONE 11(3), e0150424."
+    },
+    {
+      "doi": "10.1371/journal.pone.0133381",
+      "citation": "Gilbert, M., Conchedda, G., Van Boeckel, T. P., Cinardi, G., Linard, C., Nicolas, G., Thanapongtharm, W., D'Aietti, L., Wint, W., Newman, S. H. & Robinson, T. P. (2015). Income Disparities and the Global Distribution of Intensively Farmed Chicken and Pigs. PLOS ONE 10(7), e0133381."
+    }
+  ],
+  "item_assets": {
+    "data": {
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "data"
+      ],
+      "title": "FAO's GeoTIFF for the species and measure"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Gridded Livestock of the World v4 (GLW4), 2015"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json",
+      "title": "Gridded Livestock of the World v4 (GLW4), 2015"
+    },
+    {
+      "rel": "describedby",
+      "href": "./README.md",
+      "type": "text/markdown",
+      "title": "Collection README"
+    },
+    {
+      "rel": "agents",
+      "href": "./AGENTS.md",
+      "type": "text/markdown",
+      "title": "Collection agent guide"
+    },
+    {
+      "rel": "license",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "type": "text/html",
+      "title": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/GLW4/mapsets/N-DA-10KM/rasters",
+      "type": "application/json",
+      "title": "FAO GISMGR raster records of the N-DA-10KM mapset"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.apps.fao.org/catalog/iso/15f8c56c-5499-45d5-bd89-59ef6c026704",
+      "type": "text/html",
+      "title": "FAO catalog record: Gridded livestock density (Global - 2015 - 10 km) - GLW4"
+    },
+    {
+      "rel": "via",
+      "href": "https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/GLW4/mapsets/D-DA/rasters",
+      "type": "application/json",
+      "title": "FAO GISMGR raster records of the D-DA mapset"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://www.fao.org/livestock-systems/global-distributions/en/",
+      "type": "text/html",
+      "title": "FAO Livestock Systems: global distributions"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.7910/DVN/SXHLF3",
+      "type": "text/html",
+      "title": "Dataset DOI: Global chickens distribution in 2015 (Harvard Dataverse)"
+    },
+    {
+      "rel": "related",
+      "href": "../ducks/collection.json",
+      "type": "application/json",
+      "title": "GLW4 ducks, 2015"
+    },
+    {
+      "rel": "related",
+      "href": "../pigs/collection.json",
+      "type": "application/json",
+      "title": "GLW4 pigs, 2015"
+    },
+    {
+      "rel": "item",
+      "href": "./chickens-2015-number/chickens-2015-number.json",
+      "type": "application/geo+json",
+      "title": "Number per pixel"
+    },
+    {
+      "rel": "item",
+      "href": "./chickens-2015-density/chickens-2015-density.json",
+      "type": "application/geo+json",
+      "title": "Density per km²"
+    },
+    {
+      "rel": "alternate",
+      "href": "https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/glw4/chickens/collection.json",
+      "type": "text/html",
+      "title": "Open in the data browser"
+    },
+    {
+      "rel": "vcs",
+      "href": "https://github.com/portolan-mirrors/glw4",
+      "type": "text/html",
+      "title": "Source repository"
+    },
+    {
+      "rel": "issues",
+      "href": "https://github.com/portolan-mirrors/glw4/issues",
+      "type": "text/html",
+      "title": "Report a problem"
+    },
+    {
+      "rel": "about",
+      "href": "https://source.coop/portolan-mirrors/glw4",
+      "type": "text/html",
+      "title": "Hosting repository on Source Cooperative"
+    }
+  ],
+  "assets": {
+    "items": {
+      "href": "./items.parquet",
+      "type": "application/vnd.apache.parquet",
+      "roles": [
+        "collection-mirror"
+      ],
+      "title": "Item index (stac-geoparquet)",
+      "description": "Both items of this collection, one row each. Query this rather than crawling the item JSON.",
+      "file:size": 19725,
+      "file:checksum": "d50110a61f27c0101157631ddeaf695d2add7a"
+    },
+    "overview": {
+      "href": "./overview.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "roles": [
+        "overview",
+        "visual"
+      ],
+      "title": "Overview: GLW4 chickens, 2015, density classes",
+      "description": "FAO's `GLW4.D-DA.CHK` density layer classed with FAO's own GISMGR colour map (`D-DA-BIRDS`, 9 classes) and stored as an 8-bit RGBA COG on the same 5 arc-minute grid. Nodata and zero are transparent. It is a picture of the data: read values from the data asset. Built by `tools/make_overview.py`.",
+      "file:size": 747487,
+      "file:checksum": "d50110c4396a9dd4e8cb3407cc0eb04428cf94",
+      "start_datetime": "2015-01-01T00:00:00Z",
+      "end_datetime": "2015-12-31T23:59:59Z",
+      "proj:code": "EPSG:4326",
+      "proj:shape": [
+        2160,
+        4320
+      ],
+      "proj:transform": [
+        0.08333333333333333,
+        0,
+        -180.0,
+        0,
+        -0.08333333333333333,
+        90.0
+      ],
+      "bands": [
+        {
+          "name": "red",
+          "data_type": "uint8"
+        },
+        {
+          "name": "green",
+          "data_type": "uint8"
+        },
+        {
+          "name": "blue",
+          "data_type": "uint8"
+        },
+        {
+          "name": "alpha",
+          "data_type": "uint8"
+        }
+      ],
+      "glw4:legend": [
+        {
+          "color": "#fff5d1",
+          "label": "above 0 to 1 birds/km²"
+        },
+        {
+          "color": "#ffff91",
+          "label": "above 1 to 50 birds/km²"
+        },
+        {
+          "color": "#ffd37f",
+          "label": "above 50 to 100 birds/km²"
+        },
+        {
+          "color": "#f5bf36",
+          "label": "above 100 to 250 birds/km²"
+        },
+        {
+          "color": "#dba300",
+          "label": "above 250 to 500 birds/km²"
+        },
+        {
+          "color": "#cf7a1f",
+          "label": "above 500 to 1000 birds/km²"
+        },
+        {
+          "color": "#ad5313",
+          "label": "above 1000 to 2500 birds/km²"
+        },
+        {
+          "color": "#8a2e0a",
+          "label": "above 2500 to 10000 birds/km²"
+        },
+        {
+          "color": "#610000",
+          "label": "above 10000 birds/km²"
+        }
+      ]
+    },
+    "style": {
+      "href": "./styles/chickens.json",
+      "type": "application/vnd.mapbox.style+json",
+      "roles": [
+        "style",
+        "default"
+      ],
+      "title": "GLW4 chickens, 2015: density (birds/km²)",
+      "description": "MapLibre style: the overview COG over a grey basemap, in FAO's D-DA-BIRDS colour map. The legend is in the overview asset's `glw4:legend` and the README.",
+      "file:size": 1996,
+      "file:checksum": "d50110044e6c9c649267c9df42354ac0418892"
+    },
+    "thumbnail": {
+      "href": "./thumbnail.png",
+      "type": "image/png",
+      "roles": [
+        "thumbnail"
+      ],
+      "title": "GLW4 chickens, 2015 over the eastern United States, from the overview",
+      "description": "1024 x 683 px PNG: the overview's colours over Esri's World Light Gray canvas in Web Mercator, rendered by `tools/make_thumbnail.py`.",
+      "file:size": 71775,
+      "file:checksum": "d5011066e878ec153f376244049b40913798a9"
+    }
+  }
+}

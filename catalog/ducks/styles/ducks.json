@@ -1,0 +1,77 @@
+{
+  "version": 8,
+  "name": "GLW4 ducks, 2015: density (birds/km²)",
+  "metadata": {
+    "portolan:description": "GLW4 ducks, 2015, from the collection's RGBA overview COG, in FAO's 9 density classes (birds/km², colours from FAO's GISMGR style D-DA-BIRDS). Nodata and zero are transparent. Needs maplibre-cog-protocol for cog:// sources.",
+    "glw4:legend": [
+      {
+        "color": "#fff5d1",
+        "label": "above 0 to 1 birds/km²"
+      },
+      {
+        "color": "#ffff91",
+        "label": "above 1 to 50 birds/km²"
+      },
+      {
+        "color": "#ffd37f",
+        "label": "above 50 to 100 birds/km²"
+      },
+      {
+        "color": "#f5bf36",
+        "label": "above 100 to 250 birds/km²"
+      },
+      {
+        "color": "#dba300",
+        "label": "above 250 to 500 birds/km²"
+      },
+      {
+        "color": "#cf7a1f",
+        "label": "above 500 to 1000 birds/km²"
+      },
+      {
+        "color": "#ad5313",
+        "label": "above 1000 to 2500 birds/km²"
+      },
+      {
+        "color": "#8a2e0a",
+        "label": "above 2500 to 10000 birds/km²"
+      },
+      {
+        "color": "#610000",
+        "label": "above 10000 birds/km²"
+      }
+    ]
+  },
+  "sources": {
+    "basemap": {
+      "type": "raster",
+      "tileSize": 256,
+      "attribution": "Esri, HERE, Garmin, (c) OpenStreetMap contributors",
+      "tiles": [
+        "https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      ]
+    },
+    "glw4": {
+      "type": "raster",
+      "tileSize": 256,
+      "url": "cog://https://data.source.coop/portolan-mirrors/glw4/ducks/overview.tif",
+      "attribution": "GLW4, FAO (CC BY 4.0)"
+    }
+  },
+  "layers": [
+    {
+      "id": "basemap",
+      "type": "raster",
+      "source": "basemap"
+    },
+    {
+      "id": "glw4",
+      "type": "raster",
+      "source": "glw4",
+      "paint": {
+        "raster-resampling": "nearest",
+        "raster-opacity": 0.9
+      }
+    }
+  ]
+}
