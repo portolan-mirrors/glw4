@@ -657,7 +657,11 @@ def region_box(s: dict) -> list[float]:
     x0, y0, x1, y1 = bounds(*s["frame"][:3])
     lat = lambda y: math.degrees(2 * math.atan(math.exp(y / R)) - math.pi / 2)  # noqa: E731
     lon = lambda x: math.degrees(x / R)  # noqa: E731
-    return [math.floor(lon(x0)), math.floor(lat(y0)), math.ceil(lon(x1)), math.ceil(lat(y1))]
+    # Round to 6 places first: the round trip through metres leaves noise that
+    # would push a whole-degree edge a full degree outward.
+    down = lambda v: math.floor(round(v, 6))  # noqa: E731
+    up = lambda v: math.ceil(round(v, 6))  # noqa: E731
+    return [down(lon(x0)), down(lat(y0)), up(lon(x1)), up(lat(y1))]
 
 
 def region_recipe(s: dict) -> list[str]:
