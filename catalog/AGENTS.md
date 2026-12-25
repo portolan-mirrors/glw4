@@ -37,19 +37,22 @@ EPSG:4326, 4320 x 2160 pixels of 1/12 degree, from -180 to 180 and -90 to 90, th
 
 ## Read a region
 
-A window read fetches only the tiles it needs. Cattle in a box over central and eastern Brazil:
+A window read fetches only the tiles it needs. Cattle in the cattle thumbnail's frame over central and eastern Brazil, rounded out to whole degrees; set `parquet` and `box` for another collection:
 
 ```python
 import duckdb, rasterio
 from rasterio.windows import from_bounds
-rows = duckdb.execute("""
+parquet = 'https://data.source.coop/portolan-mirrors/glw4/cattle/items.parquet'
+box = (-72, -27, -32, 0)  # west, south, east, north in degrees
+rows = duckdb.execute(f"""
     SELECT "glw4:measure", assets.data.href
-    FROM read_parquet('https://data.source.coop/portolan-mirrors/glw4/cattle/items.parquet')""").fetchall()
+    FROM read_parquet('{parquet}')""").fetchall()
 href = dict(rows)['number']
 with rasterio.open(href) as ds:
-    win = from_bounds(-72, -27, -32, -1, ds.transform)
-    head = ds.read(1, window=win, masked=True)
-print(f"{head.sum(dtype='float64') / 1e6:,.1f} million head in lon -72 to -32, lat -27 to -1")
+    win = from_bounds(*box, ds.transform)
+    n = ds.read(1, window=win, masked=True)
+print(f"{n.sum(dtype='float64') / 1e6:,.1f} million animals in lon {box[0]} to {box[2]}, "
+      f"lat {box[1]} to {box[3]}")
 ```
 
 ## Join to countries

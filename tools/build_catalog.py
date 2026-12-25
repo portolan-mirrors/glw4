@@ -649,10 +649,15 @@ def quickstart(s: dict) -> list[str]:
 
 
 def region_box(s: dict) -> list[float]:
-    lon, lat, width = s["frame"][:3]
-    half_w, half_h = width / 2, width / 3
-    return [round(lon - half_w), round(max(-90, lat - half_h)),
-            round(lon + half_w), round(min(90, lat + half_h))]
+    """The thumbnail's frame in degrees, rounded outward to whole degrees."""
+    import math
+
+    from make_thumbnail import R, bounds
+
+    x0, y0, x1, y1 = bounds(*s["frame"][:3])
+    lat = lambda y: math.degrees(2 * math.atan(math.exp(y / R)) - math.pi / 2)  # noqa: E731
+    lon = lambda x: math.degrees(x / R)  # noqa: E731
+    return [math.floor(lon(x0)), math.floor(lat(y0)), math.ceil(lon(x1)), math.ceil(lat(y1))]
 
 
 def region_recipe(s: dict) -> list[str]:
@@ -661,14 +666,17 @@ def region_recipe(s: dict) -> list[str]:
         "```python",
         "import duckdb, rasterio",
         "from rasterio.windows import from_bounds",
-        "rows = duckdb.execute(\"\"\"",
+        f"parquet = '{PUBLIC}/{s['id']}/items.parquet'",
+        f"box = ({w}, {so}, {e}, {n})  # west, south, east, north in degrees",
+        "rows = duckdb.execute(f\"\"\"",
         '    SELECT "glw4:measure", assets.data.href',
-        f"    FROM read_parquet('{PUBLIC}/{s['id']}/items.parquet')\"\"\").fetchall()",
+        "    FROM read_parquet('{parquet}')\"\"\").fetchall()",
         "href = dict(rows)['number']",
         "with rasterio.open(href) as ds:",
-        f"    win = from_bounds({w}, {so}, {e}, {n}, ds.transform)",
-        "    head = ds.read(1, window=win, masked=True)",
-        f'print(f"{{head.sum(dtype=\'float64\') / 1e6:,.1f}} million {s["unit_word"]} in lon {w} to {e}, lat {so} to {n}")',
+        "    win = from_bounds(*box, ds.transform)",
+        "    n = ds.read(1, window=win, masked=True)",
+        'print(f"{n.sum(dtype=\'float64\') / 1e6:,.1f} million animals in lon {box[0]} to {box[2]}, "',
+        '      f"lat {box[1]} to {box[3]}")',
         "```",
     ]
 
@@ -875,9 +883,9 @@ def collection_agents(s: dict, state: dict, colls: list[dict]) -> str:
     lines += [
         f"- {country_line(s, state)}",
         f"- Recipe, {s['plural']} in {s['frame'][3]}: the catalog guide's "
-        f"[window read](../AGENTS.md#read-a-region) with `{cid}/items.parquet` and "
-        f"`from_bounds({w}, {so}, {e}, {n}, ds.transform)`, the box around this "
-        "collection's thumbnail.",
+        f"[window read](../AGENTS.md#read-a-region) with `parquet` set to "
+        f"`{PUBLIC}/{cid}/items.parquet` and `box = ({w}, {so}, {e}, {n})`, the thumbnail's frame "
+        "rounded out to whole degrees.",
     ]
     for o in related(cid, colls):
         oc = next(c for c in colls if c["id"] == o)
@@ -1067,8 +1075,9 @@ def root_agents(colls: list[dict], state: dict) -> str:
         "",
         "## Read a region",
         "",
-        "A window read fetches only the tiles it needs. Cattle in a box over "
-        f"{cattle['frame'][3]}:",
+        "A window read fetches only the tiles it needs. Cattle in the cattle thumbnail's "
+        f"frame over {cattle['frame'][3]}, rounded out to whole degrees; set `parquet` and "
+        "`box` for another collection:",
         "",
         *region_recipe(cattle),
         "",
