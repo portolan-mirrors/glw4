@@ -862,19 +862,23 @@ def collection_agents(s: dict, state: dict, colls: list[dict]) -> str:
             "the eight number layers gives animals, not livestock units.",
         ]
         return "\n".join(lines)
-    x = species_numbers(s, state)
     word = s["unit_word"]
+    w, so, e, n = region_box(s)
     lines += [
-        f"- `{cid}-2015-number`: {word} per pixel; {x['valid']:,} pixels with data, the "
-        f"largest {x['max']:,.0f}. Sum this one.",
-        f"- `{cid}-2015-density`: {word} per km²; {x['dvalid']:,} pixels with data, from "
-        f"{x['dmin']:g} to {x['dmax']:,.0f}.",
+        f"- Totals come from `{cid}-2015-number` ({word} per pixel); "
+        f"`{cid}-2015-density` ({word} per km²) is for maps.",
         f"- {coverage_note(s, state)}",
     ]
     if word == "birds":
         lines.append(f"- FAO's colour map for {s['plural']} counts birds, with classes up to "
                      "10,000 birds/km²; the mammals' map stops at 250 head/km².")
-    lines.append(f"- {country_line(s, state)}")
+    lines += [
+        f"- {country_line(s, state)}",
+        f"- Recipe, {s['plural']} in {s['frame'][3]}: the catalog guide's "
+        f"[window read](../AGENTS.md#read-a-region) with `{cid}/items.parquet` and "
+        f"`from_bounds({w}, {so}, {e}, {n}, ds.transform)`, the box around this "
+        "collection's thumbnail.",
+    ]
     for o in related(cid, colls):
         oc = next(c for c in colls if c["id"] == o)
         lines.append(f"- Related: [{collection_title(oc)}](../{o}/AGENTS.md), "
